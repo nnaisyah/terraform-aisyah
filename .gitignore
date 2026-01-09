@@ -1,0 +1,15 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Variables (optional if sensitive)
+*.tfvars
+*.tfvars.json
+
+# OS
+.DS_Store
+
+# Logs
+crash.log

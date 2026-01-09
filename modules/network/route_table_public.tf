@@ -1,0 +1,25 @@
+// Public Route Table
+resource "aws_route_table" "public_rt" {
+  vpc_id = aws_vpc.aisyah_tess_tf_vpc.id
+
+  tags = {
+    Name = "aisyah-tess-tf-public-rt"
+  }
+}
+
+resource "aws_route" "public_route" {
+  route_table_id         = aws_route_table.public_rt.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.aisyah_tess_tf_igw.id
+}
+
+// Associate public subnets with public route table
+resource "aws_route_table_association" "public_a" {
+  subnet_id      = aws_subnet.public_a.id
+  route_table_id = aws_route_table.public_rt.id
+}
+
+resource "aws_route_table_association" "public_b" {
+  subnet_id      = aws_subnet.public_b.id
+  route_table_id = aws_route_table.public_rt.id
+}
